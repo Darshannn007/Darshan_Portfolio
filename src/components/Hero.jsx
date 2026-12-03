@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
-import heroImage from "../assets/hero_portrait.png";
 import Stats from "./Stats";
 import { premiumEaseCurve, revealItem, revealStagger } from "../motion";
+
+const heroImage = "/images/hero-portrait.webp";
 
 const getSocialMeta = (href) => {
   const url = href.toLowerCase();
@@ -196,6 +197,10 @@ const Hero = ({ data, stats }) => {
                 alt={`${firstName} ${lastName}`} 
                 className="sketch-plate__image"
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                width="1000"
+                height="898"
               />
               <div className="sketch-plate__caption">
                 <span className="sketch-plate__coords">19.9975° N, 73.7898° E</span>
