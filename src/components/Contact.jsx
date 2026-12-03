@@ -1,5 +1,7 @@
 import { useRef, useState } from "react";
 import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+import { revealItem, revealStagger, revealViewport } from "../motion";
 
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || "service_73rq5xl";
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || "template_fqa3cko";
@@ -63,15 +65,15 @@ const Contact = ({ content }) => {
     <section id="contact" className="sketch-section sketch-contact">
       <div className="sketch-container">
         {/* Section Heading */}
-        <div className="sketch-heading">
+        <motion.div className="sketch-heading" variants={revealItem} initial="hidden" whileInView="visible" viewport={revealViewport}>
           <h2 className="sketch-heading__title">{content.title || "Let's Converse & Collaborate"}</h2>
           <p className="sketch-heading__subtitle">{content.subtitle}</p>
-        </div>
+        </motion.div>
 
         {/* Dispatch Paper Container */}
-        <div className="sketch-dispatch-card">
+        <motion.div className="sketch-dispatch-card" variants={revealStagger} initial="hidden" whileInView="visible" viewport={revealViewport}>
           {/* Left Column: Direct Communication Channels */}
-          <div className="sketch-dispatch-card__info">
+          <motion.div className="sketch-dispatch-card__info" variants={revealItem}>
             <h3 className="sketch-dispatch-card__header-title">Direct Inquiries</h3>
             <p className="sketch-paragraph">
               Always welcoming discussions regarding full-stack software development, 
@@ -104,14 +106,15 @@ const Contact = ({ content }) => {
                 <span className="sketch-dispatch-availability__txt">{content.availability}</span>
               </div>
             )}
-          </div>
+          </motion.div>
 
           {/* Right Column: Correspondence Dispatch Form */}
-          <form
+          <motion.form
             ref={formRef}
             className="sketch-dispatch-form"
             onSubmit={handleSubmit}
             aria-busy={status.state === "sending"}
+            variants={revealItem}
           >
             <div className="sketch-form-row">
               <div className="sketch-form-group">
@@ -187,8 +190,8 @@ const Contact = ({ content }) => {
                 {status.message}
               </p>
             )}
-          </form>
-        </div>
+          </motion.form>
+        </motion.div>
       </div>
     </section>
   );

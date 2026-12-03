@@ -8,8 +8,27 @@
   position: relative;
   min-height: 100vh;
   background-color: var(--paper-bg);
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(247, 243, 236, 0.58) 0%,
+      rgba(247, 243, 236, 0.72) 58%,
+      rgba(247, 243, 236, 0.92) 88%,
+      var(--paper-bg) 100%
+    ),
+    url("/landing-pages/meng-to-sketchbook/bg-wash.jpg");
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
   color: var(--ink);
   overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  .sketch-app {
+    background-size: 100% 100vh;
+  }
 }
 
 /* Subtle Paper Grain Effect using linear repeating gradients */
@@ -1812,7 +1831,7 @@
    ========================================================================== */
 
 .sketch-footer {
-  background: var(--paper-dark);
+  background: transparent;
   border-top: 1px solid var(--paper-border-dark);
   padding: 7.5rem 0 2.5rem;
   overflow: hidden;

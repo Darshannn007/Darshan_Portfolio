@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import heroImage from "../assets/hero_portrait.png";
 import Stats from "./Stats";
+import { premiumEaseCurve, revealItem, revealStagger } from "../motion";
 
 const getSocialMeta = (href) => {
   const url = href.toLowerCase();
@@ -128,55 +129,62 @@ const Hero = ({ data, stats }) => {
 
       <div className="sketch-hero__container">
         {/* Left Column: Editorial Typography */}
-        <div className="sketch-hero__text">
-          <div className="sketch-hero__eyebrow-wrap">
+        <motion.div
+          className="sketch-hero__text"
+          variants={revealStagger}
+          initial="hidden"
+          animate="visible"
+        >
+          <motion.div className="sketch-hero__eyebrow-wrap" variants={revealItem}>
             <span className="sketch-badge">{greeting}</span>
-          </div>
+          </motion.div>
 
-          <h1 className="sketch-hero__title">
+          <motion.h1 className="sketch-hero__title" variants={revealItem}>
             <span className="sketch-hero__first">{firstName}</span>
             <span className="sketch-hero__last">{lastName}</span>
-          </h1>
+          </motion.h1>
 
-          <p className="sketch-hero__tagline">
+          <motion.p className="sketch-hero__tagline" variants={revealItem}>
             Full Stack Java Developer &bull; React &amp; Spring Boot Specialist
-          </p>
+          </motion.p>
 
-          <p className="sketch-hero__desc">
+          <motion.p className="sketch-hero__desc" variants={revealItem}>
             {subtitle}
-          </p>
+          </motion.p>
 
           {/* Action CTAs */}
-          <div className="sketch-hero__actions">
-            <a className="sketch-btn sketch-btn--primary" href={primaryCta.href}>
+          <motion.div className="sketch-hero__actions" variants={revealItem}>
+            <motion.a className="sketch-btn sketch-btn--primary" href={primaryCta.href} whileHover={{ y: -3, scale: 1.025 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.24, ease: premiumEaseCurve }}>
               {primaryCta.label}
               <span className="sketch-btn__arrow">&rarr;</span>
-            </a>
-            <a className="sketch-btn sketch-btn--outline" href={secondaryCta.href} download>
+            </motion.a>
+            <motion.a className="sketch-btn sketch-btn--outline" href={secondaryCta.href} download whileHover={{ y: -3, scale: 1.025 }} whileTap={{ scale: 0.98 }} transition={{ duration: 0.24, ease: premiumEaseCurve }}>
               {secondaryCta.label}
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
           {/* Tags / Chips as delicate catalog labels */}
-          <div className="sketch-hero__chips">
+          <motion.div className="sketch-hero__chips" variants={revealItem}>
             {chips.map((chip) => (
               <span key={chip} className="sketch-chip">
                 {chip}
               </span>
             ))}
-          </div>
+          </motion.div>
 
           {/* Quick Stats Strip */}
           <Stats stats={stats} />
-        </div>
+        </motion.div>
 
         {/* Right Column: Sketchbook Plate Portrait */}
         <div className="sketch-hero__visual">
           <motion.div 
             className="sketch-plate"
             initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            animate={{ opacity: 1, y: 0, rotate: 1, scale: 1 }}
+            whileHover={{ rotate: 0, scale: 1.015, y: -3 }}
+            whileTap={{ scale: 0.995 }}
+            transition={{ duration: 0.85, ease: premiumEaseCurve }}
           >
             {/* Paper Corner Tape / Tack Decor */}
             <div className="sketch-plate__tape sketch-plate__tape--top-left" />
@@ -221,11 +229,11 @@ const Hero = ({ data, stats }) => {
 
       {/* Floating Social Icons Rail (Right Side) */}
       <div className="social-rail" aria-label="Social profiles">
-        {socialLinks.map((link) => {
+        {socialLinks.map((link, idx) => {
           const meta = getSocialMeta(link.href);
 
           return (
-            <a
+            <motion.a
               key={link.href}
               className="social-icon"
               href={link.href}
@@ -233,6 +241,11 @@ const Hero = ({ data, stats }) => {
               rel="noreferrer"
               aria-label={meta.name}
               title={meta.name}
+              initial={{ opacity: 0, x: 12 }}
+              animate={{ opacity: 1, x: 0 }}
+              whileHover={{ x: -5, scale: 1.06 }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ duration: 0.45, delay: 0.55 + idx * 0.08, ease: premiumEaseCurve }}
               style={{
                 "--icon-start": meta.colors.start,
                 "--icon-end": meta.colors.end,
@@ -240,7 +253,7 @@ const Hero = ({ data, stats }) => {
               }}
             >
               {meta.icon}
-            </a>
+            </motion.a>
           );
         })}
       </div>

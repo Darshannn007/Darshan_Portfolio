@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
+import { revealItem, revealStagger, revealViewport } from "../motion";
 
 const About = ({ about, facts, reviewsSection, reviews }) => {
   const [activeReview, setActiveReview] = useState(0);
@@ -17,9 +19,15 @@ const About = ({ about, facts, reviewsSection, reviews }) => {
     <section id="about" className="sketch-section sketch-about">
       <div className="sketch-container">
         {/* Main Two-Column Journal Spread */}
-        <div className="sketch-about__grid">
+        <motion.div
+          className="sketch-about__grid"
+          variants={revealStagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={revealViewport}
+        >
           {/* Left Column: Narrative & Taxonomy */}
-          <div className="sketch-about__left">
+          <motion.div className="sketch-about__left" variants={revealItem}>
             <div className="sketch-about__intro">
               <div className="sketch-about__header">
                 <span className="sketch-heading__num">PERSPECTIVE &amp; PHILOSOPHY</span>
@@ -56,10 +64,10 @@ const About = ({ about, facts, reviewsSection, reviews }) => {
                 </div>
               ))}
             </div>
-          </div>
+          </motion.div>
 
           {/* Right Column: Interactive Studio Blueprint Deck & Field Notes */}
-          <div className="sketch-about__right">
+          <motion.div className="sketch-about__right" variants={revealItem}>
             {/* Minimal Architectural Blueprint Spec Sheet (Desktop/PC View) */}
             <div className="sketch-deck">
               {/* Deck Header */}
@@ -186,8 +194,8 @@ const About = ({ about, facts, reviewsSection, reviews }) => {
                 </div>
               </div>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </div>
     </section>
   );

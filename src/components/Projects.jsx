@@ -1,17 +1,20 @@
+import { motion } from "framer-motion";
+import { revealItem, revealStagger, revealViewport } from "../motion";
+
 const Projects = ({ content, projects }) => {
   return (
     <section id="projects" className="sketch-section sketch-projects">
       <div className="sketch-container">
         {/* Section Header */}
-        <div className="sketch-heading">
+        <motion.div className="sketch-heading" variants={revealItem} initial="hidden" whileInView="visible" viewport={revealViewport}>
           <h2 className="sketch-heading__title">{content.title || "Selected Architectural Builds"}</h2>
           <p className="sketch-heading__subtitle">{content.subtitle}</p>
-        </div>
+        </motion.div>
 
         {/* Plates List */}
-        <div className="sketch-plates-list">
+        <motion.div className="sketch-plates-list" variants={revealStagger} initial="hidden" whileInView="visible" viewport={revealViewport}>
           {projects.map((project, index) => (
-            <article key={project.title} className="sketch-project-plate">
+            <motion.article key={project.title} className="sketch-project-plate" variants={revealItem} whileHover={{ y: -3 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
               {/* Plate Header Strip */}
               <div className="sketch-project-plate__header">
                 <div className="sketch-project-plate__meta">
@@ -78,9 +81,9 @@ const Projects = ({ content, projects }) => {
                   </span>
                 ))}
               </div>
-            </article>
+            </motion.article>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

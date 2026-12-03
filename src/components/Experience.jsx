@@ -1,17 +1,20 @@
+import { motion } from "framer-motion";
+import { revealItem, revealStagger, revealViewport } from "../motion";
+
 const Experience = ({ content, timeline }) => {
   return (
     <section id="experience" className="sketch-section sketch-timeline">
       <div className="sketch-container">
         {/* Section Heading */}
-        <div className="sketch-heading">
+        <motion.div className="sketch-heading" variants={revealItem} initial="hidden" whileInView="visible" viewport={revealViewport}>
           <h2 className="sketch-heading__title">{content.title || "Certification Highlights"}</h2>
           {content.subtitle && <p className="sketch-heading__subtitle">{content.subtitle}</p>}
-        </div>
+        </motion.div>
 
         {/* Ledger Timeline List */}
-        <div className="sketch-ledger">
+        <motion.div className="sketch-ledger" variants={revealStagger} initial="hidden" whileInView="visible" viewport={revealViewport}>
           {timeline.map((item, index) => (
-            <div key={`${item.role}-${item.company}`} className="sketch-ledger__row">
+            <motion.div key={`${item.role}-${item.company}`} className="sketch-ledger__row" variants={revealItem} whileHover={{ x: 3 }} transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}>
               <div className="sketch-ledger__date-col">
                 <span className="sketch-ledger__badge">Record 0{index + 1}</span>
                 <span className="sketch-ledger__date">{item.year}</span>
@@ -34,9 +37,9 @@ const Experience = ({ content, timeline }) => {
                   </a>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
